@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="src-tauri/icons/128x128.png" alt="scoopUI" width="96" />
+<img src="crates/desktop/icons/128x128.png" alt="scoopUI" width="96" />
 
 # scoopUI
 
@@ -13,7 +13,7 @@
 [![Tauri](https://img.shields.io/badge/Tauri-2-FFC131?logo=tauri&logoColor=white)](https://tauri.app)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 
-English | [简体中文](README.md)
+English | [简体中文](README.md) · [Desktop layout and build commands](docs/development/desktop.md)
 
 </div>
 
@@ -51,22 +51,22 @@ Prerequisites: [Rust](https://www.rust-lang.org/tools/install) 1.88+, [Node.js](
 ```bash
 git clone https://github.com/nvrenshiren/scoopUI.git
 cd scoopUI
-npm ci
-npm run tauri build -- -- --locked   # NSIS installer → src-tauri/target/release/bundle/nsis/
+npm run frontend:install
+npm run desktop:build   # NSIS installer → target/release/bundle/nsis/
 ```
 
 ## Architecture
 
 ```
-src/                 React 19 + TypeScript frontend (Vite 8)
+frontend/src/                 React 19 + TypeScript frontend (Vite 8)
   index.css          Tailwind v4 @theme: design tokens mapped to shadcn semantic variables
-  api.ts             Tauri IPC wrapper; falls back to an in-browser mock when not running under Tauri
-  store.ts           zustand global state: boot sequence, data refresh, job events, derived entity state
-  i18n.ts            Full Chinese/English dictionary
+  lib/api.ts         Tauri IPC wrapper; falls back to an in-browser mock when not running under Tauri
+  stores/store.ts    zustand global state: boot sequence, data refresh, job events, derived entity state
+  lib/i18n.ts        Full Chinese/English dictionary
   components/ui/     shadcn/ui components (Radix + cva, customized per the design system)
   pages/             Boot/guided-install · language picker · overview · package workspace · sources · Scoop config · settings
   components/        Package details · task status/logs · empty/error feedback, etc.
-src-tauri/           Rust backend
+crates/desktop/           Rust backend
   src/scoop.rs       Locating scoop (multiple shim candidates) and spawning child processes (windowless, PATH injection)
   src/parse.rs       CLI table-text parsing (dash-separator rows anchor column boundaries), with real-output unit tests
   src/jobs.rs        Sequential job queue: state machine, line-by-line event stream, process-tree cancellation via taskkill
@@ -80,13 +80,13 @@ Product requirements, business flows, and state-machine contracts live in [docs/
 ## Development & checks
 
 ```bash
-npm run tauri dev    # dev mode with hot reload (first Rust compile takes ~10 minutes)
+npm run desktop:dev    # dev mode with hot reload (first Rust compile takes ~10 minutes)
 npm run dev          # frontend only, mock data in the browser (no Rust needed)
 npm run build
-cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
-cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D warnings
-cargo check --manifest-path src-tauri/Cargo.toml --locked
-cargo test --manifest-path src-tauri/Cargo.toml --locked
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo check --locked
+cargo test --locked
 ```
 
 ## Tech stack

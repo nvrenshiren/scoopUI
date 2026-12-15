@@ -4,7 +4,7 @@
 > 适用范围:scoop-gui 项目整体(唯一模块)
 > 上游依赖:`docs/prd/project.md`、`docs/prd/modules/scoop-gui.md`
 > 下游引用:全部模块的 db-doc / api-doc / design-system / developer 实现
-> 真相源:`package.json`、`src-tauri/Cargo.toml`、`src-tauri/src/*`;如与本文档有出入,以代码为准
+> 真相源:`frontend/package.json`、`crates/desktop/Cargo.toml`、`crates/desktop/src/*`;如与本文档有出入,以代码为准
 
 ---
 
@@ -17,7 +17,7 @@
 | 前端框架 | React | 19.2 |
 | 构建工具 | Vite | 8.x |
 | 类型系统 | TypeScript | 5.8(`tsc --noEmit` 作为 build 前置检查) |
-| UI 组件 | shadcn/ui(手写源码于 `src/components/ui/`,非 CLI 生成)+ Radix UI primitives | — |
+| UI 组件 | shadcn/ui(手写源码于 `frontend/src/components/ui/`,非 CLI 生成)+ Radix UI primitives | — |
 | 样式 | Tailwind CSS | v4(`@theme` token,`@tailwindcss/vite` 插件) |
 | 状态管理 | zustand | 5.x |
 | 图标 | lucide-react | — |
@@ -32,12 +32,12 @@
 
 | 端 | 目录 | 职责 |
 | --- | --- | --- |
-| `rust` | `src-tauri/src/` | Tauri IPC 命令实现、Scoop CLI 调用与输出解析、InstallJob 任务队列、本机持久化 |
-| `web` | `src/` | React UI:页面、组件、状态管理、i18n、IPC 调用封装(`api.ts`) |
+| `rust` | `crates/desktop/src/` | Tauri IPC 命令实现、Scoop CLI 调用与输出解析、InstallJob 任务队列、本机持久化 |
+| `web` | `frontend/src/` | React UI:页面、组件、状态管理、i18n、IPC 调用封装(`api.ts`) |
 
 ## 3. 进程与状态架构
 
-- **单一共享状态 `Core`**(`lib.rs`):`settings: Mutex<Settings>`(本机持久化,见 db-doc)、
+- **单一共享状态 `Core`**(`desktop.rs`):`settings: Mutex<Settings>`(本机持久化,见 db-doc)、
   `settings_persistence: Mutex<()>`(串行化设置快照写盘)、
   `scoop: Mutex<Option<ScoopEnv>>`(启动检测缓存的 Scoop 定位结果:版本、shims 目录)、
   `jobs: JobManager`(任务队列,见 api-doc 第 5 节)。这些状态通过 `Arc<Core>` 注入所有 Tauri 命令。
@@ -69,21 +69,21 @@
 ## 5. 目录结构
 
 ```
-src-tauri/src/            ← Rust 后端
+crates/desktop/src/            ← Rust 后端
   commands.rs              全部 Tauri IPC 命令(api-doc 真相源)
   jobs.rs                  InstallJob 队列与状态机
   scoop.rs                 scoop 可执行文件定位与子进程构建
   parse.rs                 Scoop 文本输出解析
   installer.rs             协助安装 runner 脚本生成与提权处理
   settings.rs              本机持久化(db-doc 真相源)
-  lib.rs / main.rs         应用入口、状态装配、IPC 注册
+  desktop.rs / main.rs         应用入口、状态装配、IPC 注册
 
-src/                       ← React 前端
+frontend/src/                       ← React 前端
   pages/                   启动与主流程视图;页面 PRD P01~P11 所指的业务能力分布在这些视图和跨页组件中
   components/              跨页面复用组件与 shadcn/ui 基础组件(components/ui/)
-  store.ts                 zustand 全局状态与 Boot Sequence 编排
-  api.ts                   IPC 调用封装(含浏览器 mock 降级)
-  i18n.ts                  中英双语字典
+  stores/store.ts          zustand 全局状态与 Boot Sequence 编排
+  lib/api.ts               IPC 调用封装(含浏览器 mock 降级)
+  lib/i18n.ts              中英双语字典
   App.tsx                  启动分流与主流程宿主(P03);视图路由由 ViewId 管理,任务状态由全局状态协调
 ```
 

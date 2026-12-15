@@ -1,5 +1,7 @@
 # 贡献指南
 
+[桌面目录、开发命令与编译配置](docs/development/desktop.md)
+
 > This guide is in Chinese to match the project's existing docs. English issues and PRs are welcome — feel free to write them in English.
 
 感谢你对 scoopUI 感兴趣!在提交 Issue 或 PR 前,请花几分钟阅读本指南。
@@ -15,24 +17,24 @@
 ```bash
 git clone https://github.com/nvrenshiren/scoopUI.git
 cd scoopUI
-npm ci
-npm run tauri dev    # 开发模式,首次 Rust 编译约 10 分钟
+npm run frontend:install
+npm run desktop:dev    # 开发模式,首次 Rust 编译约 10 分钟
 ```
 
 仅需预览前端 UI(浏览器 mock 数据,无需 Rust 环境)时:
 
 ```bash
-npm run dev           # http://localhost:5173
+npm run dev           # http://127.0.0.1:5190
 ```
 
 ## 提交前自检
 
 ```bash
 npm run build
-cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
-cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D warnings
-cargo check --manifest-path src-tauri/Cargo.toml --locked
-cargo test --manifest-path src-tauri/Cargo.toml --locked
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo check --locked
+cargo test --locked
 ```
 
 以上命令与 CI 工作流([.github/workflows/ci.yml](.github/workflows/ci.yml))保持一致。Rust 单测使用提交的固定输入样例和隔离回调，不启动真实 Scoop，也不终止用户进程。

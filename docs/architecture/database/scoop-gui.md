@@ -4,7 +4,7 @@
 > 适用范围:scoop-gui 模块(本项目唯一模块)
 > 上游依赖:`docs/prd/modules/scoop-gui.md` 第 4.5 节"本机持久化数据"
 > 下游引用:developer(据此实现持久化)/ api-doc(`install_scoop` / `get_settings` 等命令的数据形状)
-> 真相源:`src-tauri/src/settings.rs`(如与本文档有出入,以代码为准)
+> 真相源:`crates/desktop/src/settings.rs`(如与本文档有出入,以代码为准)
 
 ---
 

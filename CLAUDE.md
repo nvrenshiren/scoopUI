@@ -17,14 +17,14 @@ Windows 桌面应用:Scoop 包管理器的图形化客户端。前端使用 Reac
 ## 开发与检查
 
 ```bash
-npm ci
-npm run tauri dev
+npm run frontend:install
+npm run desktop:dev
 npm run dev
 npm run build
-cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
-cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D warnings
-cargo check --manifest-path src-tauri/Cargo.toml --locked
-cargo test --manifest-path src-tauri/Cargo.toml --locked
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo check --locked
+cargo test --locked
 ```
 
 Rust 使用 edition 2021、最低版本 1.88。CI 在 Windows 执行格式、Clippy、编译、测试与前端构建门禁。
@@ -34,19 +34,19 @@ Rust 使用 edition 2021、最低版本 1.88。CI 在 Windows 执行格式、Cli
 ### Rust 与 Scoop
 
 - `scoop` 是 `.cmd` shim,经 `cmd /d /c scoop …` 调用;将已定位的 shims 目录前置注入子进程 `PATH`。所有子进程禁用控制台窗口。
-- Scoop 表格解析依据 dash 分隔行确定列起点,实现与样例在 `src-tauri/src/parse.rs`。
+- Scoop 表格解析依据 dash 分隔行确定列起点,实现与样例在 `crates/desktop/src/parse.rs`。
 - 写操作通过单 worker 顺序执行。取消执行中任务用 `taskkill /F /T /PID` 结束进程树;PID 未登记或终止失败时返回错误。
-- Scoop 安装通过 `src-tauri/src/installer.rs` 生成的 PowerShell runner;提权路径使用落盘日志与退出码 marker。
+- Scoop 安装通过 `crates/desktop/src/installer.rs` 生成的 PowerShell runner;提权路径使用落盘日志与退出码 marker。
 - 命令参数经 `commands.rs` 白名单校验。配置文件 I/O、Scoop 查询、`taskkill` 等等待与 runner 生成必须在 `spawn_blocking` 或专用 worker 中运行。
 - Core 与任务状态的 mutex poison 按架构文档 fail-fast,不恢复无法证明一致的状态。
 - F20 读取 Scoop 的 `config.json`,写入通过 `scoop config`;该请求不进入长时任务队列。`private_hosts` 只读呈现,复杂值不经 UI 序列化写回。
 
 ### 前端与设计系统
 
-- 所有界面文案在 `src/i18n.ts` 维护中英文对照;主题和组件使用逐科 (whzhuke) 设计系统派生 Token。`COHESION` 只用于既有文件名、脚本、环境变量等内部标识。
+- 所有界面文案在 `frontend/src/lib/i18n.ts` 维护中英文对照;主题和组件使用逐科 (whzhuke) 设计系统派生 Token。`COHESION` 只用于既有文件名、脚本、环境变量等内部标识。
 - 单包安装/更新/卸载成功后只刷新对应软件包;完整更新检查由用户主动触发或启动流程触发。
 - F08 批量更新由前端逐包入队,不调用 `scoop update *`。
-- 设计 Token 快照位于 `src/theme/`;需要更新时执行 `npm run sync:cohesion`,并从 `D:\Work\dawi\design` 或配置的 `COHESION_DESIGN_ROOT` 读取共享源码。脚本名和环境变量名为既有技术标识。
+- 设计 Token 快照位于 `frontend/src/theme/`;需要更新时执行 `npm run sync:cohesion`,并从 `D:\Work\dawi\design` 或配置的 `COHESION_DESIGN_ROOT` 读取共享源码。脚本名和环境变量名为既有技术标识。
 
 ## CI 与发布
 

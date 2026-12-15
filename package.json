@@ -1,54 +1,20 @@
 {
-  "name": "scoop-gui",
+  "name": "scoop-gui-workspace",
   "private": true,
-  "version": "0.1.15",
   "type": "module",
-  "description": "Scoop 包管理器的 Windows 桌面图形化客户端",
-  "license": "MIT",
-  "author": "Dawi",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/nvrenshiren/scoopUI.git"
-  },
-  "homepage": "https://github.com/nvrenshiren/scoopUI#readme",
-  "bugs": {
-    "url": "https://github.com/nvrenshiren/scoopUI/issues"
-  },
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
-  },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "sync:cohesion": "node scripts/sync-cohesion-theme.mjs",
-    "tauri": "tauri"
-  },
-  "dependencies": {
-    "@radix-ui/react-checkbox": "^1.3.7",
-    "@radix-ui/react-dialog": "^1.1.19",
-    "@radix-ui/react-label": "^2.1.11",
-    "@radix-ui/react-progress": "^1.1.12",
-    "@radix-ui/react-slot": "^1.3.0",
-    "@radix-ui/react-tabs": "^1.1.17",
-    "@tauri-apps/api": "^2.5.0",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "lucide-react": "^1.24.0",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "sonner": "^2.0.7",
-    "tailwind-merge": "^3.6.0",
-    "zustand": "^5.0.14"
-  },
-  "devDependencies": {
-    "@tailwindcss/vite": "^4.3.2",
-    "@tauri-apps/cli": "^2.5.0",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.3",
-    "tailwindcss": "^4.3.2",
-    "typescript": "^5.8.3",
-    "vite": "^8.1.4"
+    "frontend:install": "npm --prefix frontend ci",
+    "dev": "npm --prefix frontend run dev",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "desktop:check": "npm run build && cargo check --locked --package scoop-gui",
+    "desktop:dev": "npm run tauri -- dev -- --locked",
+    "desktop:debug": "npm run tauri -- build --debug --no-bundle -- --locked",
+    "desktop:build:exe": "npm run tauri -- build --no-bundle -- --locked",
+    "desktop:build": "npm run tauri -- build -- --locked",
+    "desktop:paths": "node -p \"JSON.parse(require('node:child_process').execFileSync('cargo',['metadata','--locked','--no-deps','--format-version','1'])).target_directory\"",
+    "tauri": "npm --prefix frontend run tauri --",
+    "sync:cohesion": "npm --prefix frontend run sync:cohesion"
   }
 }

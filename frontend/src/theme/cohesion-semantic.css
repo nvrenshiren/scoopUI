@@ -1,0 +1,61 @@
+/* Generated from whzhuke design system 2.0.0; do not edit. */
+:root {
+  --cover-background: #071A20;
+  --cover-text: #FFFFFF;
+  --cover-secondary: #C3D3D7;
+  --cover-accent: #91E5C3;
+  --cover-button: #62EFB2;
+  --cover-button-hover: #94FFD2;
+  --cover-button-active: #4BD499;
+  --cover-button-text: #06261E;
+}
+:root.shadcn-scope[data-shadcn-theme="light"] {
+  --subtle: rgba(0,0,0,0.54);
+  --border-strong: #CDD6DC;
+  --success: #378211;
+  --success-solid: #52c41a;
+  --success-soft: #f6ffed;
+  --warning: #98690c;
+  --warning-solid: #faad14;
+  --warning-soft: #fffbe6;
+  --info: #1369e2;
+  --info-solid: #1677ff;
+  --info-soft: #e6f4ff;
+  --destructive-glow: #fff2f0;
+  --primary-glow: color-mix(in srgb, var(--primary) 18%, transparent);
+  --primary-glow-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+  --warning-15: color-mix(in srgb, var(--warning) 16%, transparent);
+  --surface-glass: color-mix(in srgb, var(--card) 94%, transparent);
+  --canvas-grid: rgba(22,124,75,0.018);
+  --canvas-cyan: rgba(23,164,189,0.055);
+  --canvas-lime: rgba(177,198,64,0.04);
+  --canvas-green: rgba(66,161,54,0.03);
+  --font-heading-family: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-body-family: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+}
+:root.shadcn-scope[data-shadcn-theme="dark"] {
+  --subtle: rgba(255,255,255,0.472);
+  --border-strong: #40545D;
+  --success: #49aa19;
+  --success-solid: #49aa19;
+  --success-soft: #162312;
+  --warning: #d89614;
+  --warning-solid: #d89614;
+  --warning-soft: #2b2111;
+  --info: #4e8de4;
+  --info-solid: #1668dc;
+  --info-soft: #111a2c;
+  --destructive-glow: #2c1618;
+  --primary-glow: color-mix(in srgb, var(--primary) 18%, transparent);
+  --primary-glow-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+  --warning-15: color-mix(in srgb, var(--warning) 16%, transparent);
+  --surface-glass: color-mix(in srgb, var(--card) 94%, transparent);
+  --canvas-grid: rgba(92,184,137,0.016);
+  --canvas-cyan: rgba(23,164,189,0.035);
+  --canvas-lime: rgba(177,198,64,0.02);
+  --canvas-green: rgba(66,161,54,0.02);
+  --font-heading-family: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-body-family: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+}

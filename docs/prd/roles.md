@@ -99,7 +99,7 @@
 
 ### 4.4 C17 管理 Scoop 配置
 
-- **配置范围**:只展示 `src/scoopConfig.ts` 定义的受支持配置项;31 个标量项可编辑,复杂对象 `private_hosts` 只读。
+- **配置范围**:只展示 `frontend/src/lib/scoopConfig.ts` 定义的受支持配置项;31 个标量项可编辑,复杂对象 `private_hosts` 只读。
 - **写入方式**:编辑项即时通过 `scoop config` 写入;已设置项可通过 `scoop config rm` 恢复默认。此操作是请求-响应,不创建长时任务。
 - **目录项影响**:修改根目录、全局目录或缓存目录只改变 Scoop 配置,不会搬移现有数据。
 

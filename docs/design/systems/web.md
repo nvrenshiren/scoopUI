@@ -14,12 +14,18 @@ scoopUI 沿用 `D:\Work\dawi\design` 中的逐科设计系统。逐科的英文�
 - 保留清晰的键盘焦点、足够的文字对比、键盘可达性和减少动效支持。软件包名、版本、路径、配置键及命令输出使用等宽字体；普通文字使用系统字体栈，避免离线启动时依赖远程字体。
 - 面向用户的文案需提供中文和英文版本。危险操作与普通取消分别表达；取消操作使用中性语义。
 
+## 桌面界面
+
+侧栏集中显示本机状态与版本。工作台以 `brand.cover` 和本地软件包插图承载目录搜索，按回车时把关键词传到软件目录。已安装列表的“只看更新”与搜索共同筛选，改筛选时清空选择，批量动作以确认清单为准。配置搜索仅匹配分类、名称与键名，不匹配值。桌面普通文本不参与全选，日志和技术值可单独复制。
+
+设置中的浅色、深色和跟随系统示意图引用同一份 shadcn 变量。桌面原色、反白 W 分别取自设计系统原图，按 2:1 显示完整图形，名称由界面文字呈现。
+
 ## Token 同步
 
-`src/theme/` 中的生成文件随项目提交，使构建不依赖另一份本地 checkout：
+`frontend/src/theme/` 中的生成文件随项目提交，使构建不依赖另一份本地 checkout：
 
 - `cohesion-shadcn.css`：共享 shadcn 主题的 CSS Token。
-- `cohesion-semantic.css`：由共享主题工厂生成的语义状态、画布和字体变量。
+- `cohesion-semantic.css`：由共享主题工厂生成的语义状态、封面、画布和字体变量。
 
 从共享源码刷新快照：
 
@@ -27,10 +33,21 @@ scoopUI 沿用 `D:\Work\dawi\design` 中的逐科设计系统。逐科的英文�
 npm run sync:cohesion
 ```
 
-脚本入口为 `scripts/sync-cohesion-theme.mjs`。默认读取 `D:\Work\dawi\design`；其他环境通过 `COHESION_DESIGN_ROOT` 指向同一设计系统源码。不要直接编辑生成文件；改动应回到共享主题配置，再运行同步脚本。
+脚本入口为 `frontend/scripts/sync-cohesion-theme.mjs`。默认读取 `D:\Work\dawi\design`；其他环境通过 `COHESION_DESIGN_ROOT` 指向同一设计系统源码。不要直接编辑生成文件；改动应回到共享主题配置，再运行同步脚本。
 
 生成脚本、环境变量和 Token 文件名中的 `cohesion` 是沿用的内部标识，不代表品牌名称。
 
 ## 维护规则
 
 共享规范在 `D:\Work\dawi\design` 集中维护；本项目文档只记录接入方式和项目特有例外。修改页面结构时，按功能需求重组内容，并继续复用现有组件与语义 Token；不要为了套用某种旧页面布局而限制功能组织。设计变更后检查暗色与亮色、交互状态、中英文文案、键盘操作与减少动效表现。
+
+## 逐科设计系统 2.0.0 资源记录
+
+下表记录共享项目的相对路径与原文件 SHA-256。文本为 UTF-8，按原始字节计算，不转换换行。刷新快照时同步核对来源与下表，映射及生成文件按对应主题角色复核。
+
+| 共享来源 | 项目接入 | 来源 SHA-256 |
+| --- | --- | --- |
+| `preview/shadcn/tokens.css` | frontend/src/theme/cohesion-shadcn.css | `95007338049cf7088b5a51fb4dfb1485a45189b4b952baaa33ce6b0527c3dc5a` |
+| `theme/cohesion-theme.json` | frontend/scripts/sync-cohesion-theme.mjs 生成语义快照 | `d8d6787fcd300d6b81a889d819379b24b4094c66d9c86554ec38b816d0e76348` |
+| `原色.png` | frontend/public/branding/cohesion-color.png | `58198d5cd74ea5fce6d3ceeb0e08cd85011b23a4f12c399760c7d583f17278cd` |
+| `白色.png` | frontend/public/branding/cohesion-white.png | `6b5c6895a48a8a6d398d1fbb19bd5d9ec1fb444cb267769ab97fc7721090340f` |

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="src-tauri/icons/128x128.png" alt="scoopUI" width="96" />
+<img src="crates/desktop/icons/128x128.png" alt="scoopUI" width="96" />
 
 # scoopUI
 
@@ -13,7 +13,7 @@
 [![Tauri](https://img.shields.io/badge/Tauri-2-FFC131?logo=tauri&logoColor=white)](https://tauri.app)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 
-简体中文 | [English](README.en.md)
+简体中文 | [English](README.en.md) · [桌面目录、开发命令与编译配置](docs/development/desktop.md)
 
 </div>
 
@@ -51,22 +51,22 @@
 ```bash
 git clone https://github.com/nvrenshiren/scoopUI.git
 cd scoopUI
-npm ci
-npm run tauri build -- -- --locked   # 产出 NSIS 安装包 → src-tauri/target/release/bundle/nsis/
+npm run frontend:install
+npm run desktop:build   # 产出 NSIS 安装包 → target/release/bundle/nsis/
 ```
 
 ## 技术架构
 
 ```
-src/                 React 19 + TypeScript 前端(Vite 8)
+frontend/src/                 React 19 + TypeScript 前端(Vite 8)
   index.css          Tailwind v4 @theme:设计系统 token → shadcn 语义变量
-  api.ts             Tauri IPC 封装;非 Tauri 环境自动降级 mock(浏览器可预览全部 UI)
-  store.ts           zustand 全局状态:Boot Sequence、数据刷新、任务事件、实体状态推导
-  i18n.ts            中英全量字典
+  lib/api.ts         Tauri IPC 封装;非 Tauri 环境自动降级 mock(浏览器可预览全部 UI)
+  stores/store.ts    zustand 全局状态:Boot Sequence、数据刷新、任务事件、实体状态推导
+  lib/i18n.ts        中英全量字典
   components/ui/     shadcn/ui 组件(Radix + cva,按设计系统定制)
   pages/             启动检测/协助安装 · 语言选择 · 概览 · 软件包工作区 · 软件源 · Scoop 配置 · 设置
   components/        软件包详情 · 任务状态与日志 · 空态/错误态 等
-src-tauri/           Rust 后端
+crates/desktop/           Rust 后端
   src/scoop.rs       scoop 定位(shims 多候选)与子进程执行(无窗口、PATH 注入)
   src/parse.rs       CLI 文本表格解析(dash 分隔行定位列边界,附真实输出单测)
   src/jobs.rs        任务顺序队列:状态机、逐行事件流、taskkill 进程树取消
@@ -80,13 +80,13 @@ src-tauri/           Rust 后端
 ## 开发与检查
 
 ```bash
-npm run tauri dev    # 开发模式(热更新;首次 Rust 编译约 10 分钟)
+npm run desktop:dev    # 开发模式(热更新;首次 Rust 编译约 10 分钟)
 npm run dev          # 仅前端,浏览器 mock 模式预览 UI(无需 Rust)
 npm run build
-cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
-cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D warnings
-cargo check --manifest-path src-tauri/Cargo.toml --locked
-cargo test --manifest-path src-tauri/Cargo.toml --locked
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo check --locked
+cargo test --locked
 ```
 
 ## 技术栈

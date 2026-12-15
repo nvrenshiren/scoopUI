@@ -4,20 +4,20 @@
 > 适用范围:scoop-gui 模块(本项目唯一模块)
 > 上游依赖:`docs/prd/modules/scoop-gui.md` 第 4 节"数据来源"、`docs/architecture/database/scoop-gui.md`
 > 下游引用:developer(rust 端实现 / web 端调用)、qa(据此设计验收用例)
-> 真相源:`src-tauri/src/commands.rs`(注册见 `lib.rs` `invoke_handler`);如与本文档有出入,以代码为准
+> 真相源:`crates/desktop/src/commands.rs`(注册见 `desktop.rs` `invoke_handler`);如与本文档有出入,以代码为准
 
 ---
 
 ## 1. 概述
 
-本产品没有自有服务端或应用级网络 API;它通过本机 Scoop CLI 访问用户已配置的软件源。本文的"API"专指前端(`src/api.ts`)与 Rust 后端之间的 **Tauri IPC 命令契约**。命令分为长时任务与请求-响应两类:
+本产品没有自有服务端或应用级网络 API;它通过本机 Scoop CLI 访问用户已配置的软件源。本文的"API"专指前端(`frontend/src/lib/api.ts`)与 Rust 后端之间的 **Tauri IPC 命令契约**。命令分为长时任务与请求-响应两类:
 
 - **读命令**:直接 `invoke` 并 `await` 返回结果(`scoop_list` / `scoop_status` / `scoop_search` /
   `scoop_info` / `bucket_list` / `bucket_known` / `get_settings` / `detect_scoop`)。
 - **写命令**:一律不直接返回结果,而是入队为 `InstallJob`,立即返回任务 `id`,过程与终态通过
   `job-changed` / `job-log` 事件推送(F17,见第 5 节)。
 
-前端统一在 `src/api.ts` 封装每条命令;浏览器 mock 模式(无 `__TAURI_INTERNALS__` 时)在同文件内降级为假数据,契约形状必须与本文档一致。
+前端统一在 `frontend/src/lib/api.ts` 封装每条命令;浏览器 mock 模式(无 `__TAURI_INTERNALS__` 时)在同文件内降级为假数据,契约形状必须与本文档一致。
 
 > `scoop_config_get/set/rm`(F20,§3.16~3.18)采用请求-响应,不进入 InstallJob 队列。读取直接读 Scoop 配置文件;写入通过 Scoop CLI 并在后台线程等待命令完成,无需任务进度事件。
 
@@ -153,4 +153,4 @@ F20。`name` 校验白名单;对应 `scoop config rm <name>`,恢复该项默认�
 
 ## 7. 文档范围声明
 
-本文件只回答"IPC 命令的入参/返回/事件长什么样、由谁触发、错误如何表达"。不涉及:持久化数据的物理结构(见 db-doc)、页面如何编排这些命令的调用时序(见页面 PRD / developer 实现)、Scoop CLI 输出的文本解析规则细节(见 `src-tauri/src/parse.rs` 源码注释)。
+本文件只回答"IPC 命令的入参/返回/事件长什么样、由谁触发、错误如何表达"。不涉及:持久化数据的物理结构(见 db-doc)、页面如何编排这些命令的调用时序(见页面 PRD / developer 实现)、Scoop CLI 输出的文本解析规则细节(见 `crates/desktop/src/parse.rs` 源码注释)。

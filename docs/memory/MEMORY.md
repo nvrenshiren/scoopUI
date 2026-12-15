@@ -1,5 +1,7 @@
 # 项目记忆
 
+[桌面目录、开发命令与编译配置](../development/desktop.md)
+
 ## Scoop 代理与 Git
 
 - Scoop 的 `proxy` 配置用于 Scoop 自身的 HTTP 下载，也会传给 Scoop 内部执行的 Git 网络操作；它不会自动成为全局代理，也不会自动作用于单独启动的 Git 命令。

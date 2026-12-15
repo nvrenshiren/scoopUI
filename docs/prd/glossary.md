@@ -315,10 +315,10 @@
 ## 19. Scoop 配置项
 
 **定义**
-Scoop 配置项是 Scoop 安装后通过 `scoop config` 命令管理的运行时配置。本产品当前支持 `src/scoopConfig.ts` 列出的 32 项;其中 31 个标量项可编辑,复杂对象 `private_hosts` 只读呈现。配置默认保存在 `%USERPROFILE%\.config\scoop\config.json`;设置 `XDG_CONFIG_HOME` 时使用该目录下的 `scoop\config.json`。
+Scoop 配置项是 Scoop 安装后通过 `scoop config` 命令管理的运行时配置。本产品当前支持 `frontend/src/lib/scoopConfig.ts` 列出的 32 项;其中 31 个标量项可编辑,复杂对象 `private_hosts` 只读呈现。配置默认保存在 `%USERPROFILE%\.config\scoop\config.json`;设置 `XDG_CONFIG_HOME` 时使用该目录下的 `scoop\config.json`。
 
 **范围/边界**
-产品仅展示 `src/scoopConfig.ts` 定义的受支持键,不声称覆盖 Scoop 命令可能支持的全部键。可编辑项经 `scoop config <key> <value>` 即时写入,恢复默认经 `scoop config rm <key>`;配置操作不进入长时任务队列(InstallJob)。
+产品仅展示 `frontend/src/lib/scoopConfig.ts` 定义的受支持键,不声称覆盖 Scoop 命令可能支持的全部键。可编辑项经 `scoop config <key> <value>` 即时写入,恢复默认经 `scoop config rm <key>`;配置操作不进入长时任务队列(InstallJob)。
 
 **关联术语**
 与"安装配置项"(§17,二者是不同阶段的两套配置)、"协助安装"(安装 Scoop 本身的能力)密切相关。

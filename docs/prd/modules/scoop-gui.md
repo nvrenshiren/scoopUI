@@ -87,7 +87,7 @@
 | --- | --- | --- | --- |
 | F20 | Scoop 配置管理 | 显示产品支持的 `scoop config` 项;可编辑受支持的标量值,复杂 `private_hosts` 只读呈现 | `roles.md` C17 / `glossary.md` §19 |
 
-> - F20 展示 `src/scoopConfig.ts` 定义的配置项;标量项可经 `scoop config` 写入,复杂对象 `private_hosts` 只读呈现。它与 F13/F14/F16 的"本产品自有持久化"(§4.5)是两套独立数据,互不影响。
+> - F20 展示 `frontend/src/lib/scoopConfig.ts` 定义的配置项;标量项可经 `scoop config` 写入,复杂对象 `private_hosts` 只读呈现。它与 F13/F14/F16 的"本产品自有持久化"(§4.5)是两套独立数据,互不影响。
 > - F20 每项改动**即时写入**(`scoop config <k> <v>`),无 InstallJob 队列参与,不属于 F17 长时任务。
 > - 目录类配置项(root/global/cache)改动伴随业务警告:仅改配置、不搬移已有数据(详见 P11 页面 PRD)。
 
@@ -125,23 +125,23 @@
 
 > 本章是模块 PRD 的核心交付。本章只回答"每条业务数据从哪里来、是读还是写、触发哪条 Scoop CLI 命令、是否需要解析输出、是否伴随进度事件流"。**具体存储格式、IPC 协议、缓存策略、技术栈选型不在本章范围内**(详见第 6 节文档范围声明)。
 >
-> Scoop CLI 文本表格解析实现位于 `src-tauri/src/parse.rs`;进程调用与参数构造见 `src-tauri/src/scoop.rs`。本章按"业务对象"说明数据来源,不重复源码解析规则。
+> Scoop CLI 文本表格解析实现位于 `crates/desktop/src/parse.rs`;进程调用与参数构造见 `crates/desktop/src/scoop.rs`。本章按"业务对象"说明数据来源,不重复源码解析规则。
 
 ### 4.1 软件包相关业务数据
 
 | 业务对象 | 读/写 | 触发命令(关键参数) | 是否需要解析输出 | 是否伴随进度事件流 | 关联功能 |
 | --- | --- | --- | --- | --- | --- |
-| 已装软件包列表 | 读 | `scoop list`(无参数或按名过滤) | 是(文本表格解析,见 `src-tauri/src/parse.rs`) | 否(请求-响应) | F01(已装部分)、F04 |
+| 已装软件包列表 | 读 | `scoop list`(无参数或按名过滤) | 是(文本表格解析,见 `crates/desktop/src/parse.rs`) | 否(请求-响应) | F01(已装部分)、F04 |
 | 软件目录项 | 读 | `scoop search`(无查询参数),范围为已添加桶中可发现的软件包 | 是(文本表格解析) | 否 | F01(目录)、F04 |
-| 单个软件包详细信息 | 读 | `scoop info <app>` | 是(文本解析,见 `src-tauri/src/parse.rs`) | 否 | F04 |
-| 过期标记比对 | 读 | `scoop status`(用于已知桶内最新版本与本机版本对照) | 是(文本表格解析,见 `src-tauri/src/parse.rs`) | 否 | F03 |
+| 单个软件包详细信息 | 读 | `scoop info <app>` | 是(文本解析,见 `crates/desktop/src/parse.rs`) | 否 | F04 |
+| 过期标记比对 | 读 | `scoop status`(用于已知桶内最新版本与本机版本对照) | 是(文本表格解析,见 `crates/desktop/src/parse.rs`) | 否 | F03 |
 
 ### 4.2 桶相关业务数据
 
 | 业务对象 | 读/写 | 触发命令 | 是否需要解析输出 | 是否伴随进度事件流 | 关联功能 |
 | --- | --- | --- | --- | --- | --- |
-| 已添加桶列表 | 读 | `scoop bucket list` | 是(文本表格解析,见 `src-tauri/src/parse.rs`) | 否 | F09、F01(可装部分,依赖该列表确认桶归属) |
-| 已知桶清单 | 读 | `scoop bucket known` | 是(每行一桶名,见 `src-tauri/src/parse.rs`) | 否 | F10 |
+| 已添加桶列表 | 读 | `scoop bucket list` | 是(文本表格解析,见 `crates/desktop/src/parse.rs`) | 否 | F09、F01(可装部分,依赖该列表确认桶归属) |
+| 已知桶清单 | 读 | `scoop bucket known` | 是(每行一桶名,见 `crates/desktop/src/parse.rs`) | 否 | F10 |
 | 添加桶 | 写 | `scoop bucket add <name> [<repo>]` | 是(进度文本 + 结果) | 是(下载/克隆进度) | F11、F17 |
 | 移除桶 | 写 | `scoop bucket rm <name>` | 是(进度文本 + 结果) | 是 | F12、F17 |
 
@@ -159,7 +159,7 @@
 | 业务对象 | 读/写 | 触发命令 | 是否需要解析输出 | 是否伴随进度事件流 | 关联功能 |
 | --- | --- | --- | --- | --- | --- |
 | Scoop 是否可用 | 读 | `scoop --version` 或等价"探测 `scoop` 命令可达性"的最小命令 | 是(成功=可解析版本输出;失败=命令级失败) | 否 | F15 |
-| 协助安装 Scoop | 写 | PowerShell 执行官方 `install.ps1`;参数边界见 `project.md` §3.3,实现见 `src-tauri/src/installer.rs` | 是(进度文本 + 结果;同时由 F15 在事后复检本机 `scoop --version`) | 是(下载/解包/写入 PATH 等阶段) | F16、F17、F19 |
+| 协助安装 Scoop | 写 | PowerShell 执行官方 `install.ps1`;参数边界见 `project.md` §3.3,实现见 `crates/desktop/src/installer.rs` | 是(进度文本 + 结果;同时由 F15 在事后复检本机 `scoop --version`) | 是(下载/解包/写入 PATH 等阶段) | F16、F17、F19 |
 
 ### 4.5 本机持久化数据
 

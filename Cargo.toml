@@ -1,0 +1,23 @@
+[workspace]
+members = ["crates/desktop"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.15"
+edition = "2021"
+rust-version = "1.88"
+
+# Keep application symbols for debugging without incremental object caches.
+[profile.dev]
+debug = 2
+incremental = false
+
+[profile.dev.package."*"]
+debug = 0
+
+# Tests inherit the dev profile and reuse the same dependency artifacts.
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true

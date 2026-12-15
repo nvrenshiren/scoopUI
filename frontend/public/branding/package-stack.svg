@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 208" fill="none">
+  <defs>
+    <radialGradient id="aura">
+      <stop stop-color="#16a995" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#007957" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".8" y2=".9">
+      <stop stop-color="#d4ffc3"/><stop offset=".37" stop-color="#62efb2"/>
+      <stop offset="1" stop-color="#17a4bd"/>
+    </linearGradient>
+    <linearGradient id="line">
+      <stop stop-color="#b1c640"/><stop offset=".5" stop-color="#94ffd2"/><stop offset="1" stop-color="#17a4bd"/>
+    </linearGradient>
+    <linearGradient id="side" x2="0" y2="1">
+      <stop stop-color="#71ffb7" stop-opacity=".56"/><stop offset="1" stop-color="#42a136" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#91e5c3" stop-opacity=".1"/>
+    </linearGradient>
+    <pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 0L56 28M0 28L56 0" stroke="#66d8bd" stroke-width=".6" opacity=".28"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/>
+    </linearGradient>
+    <mask id="mask"><path fill="url(#fade)" d="M0 0h520v208H0z"/></mask>
+    <g id="plate" stroke="url(#line)" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M-78 0 0 39 78 0v9L0 48-78 9Z" fill="#0e383a"/>
+      <path d="M-78 0 0 39v9L-78 9Z" fill="url(#side)" stroke="none"/>
+      <path d="M0-39 78 0 0 39-78 0Z" fill="#0d4545"/>
+      <path d="M0-32 64 0 0 32-64 0Z" fill="url(#glass)" opacity=".28"/>
+    </g>
+    <g id="node">
+      <circle r="6" fill="#62efb2" opacity=".2"/><circle r="2.5" fill="#94ffd2"/>
+    </g>
+  </defs>
+  <ellipse cx="334" cy="102" rx="209" ry="162" fill="url(#aura)"/>
+  <g mask="url(#mask)">
+    <path fill="url(#grid)" d="M0 0h520v208H0z"/>
+    <path d="M12 118 196 26 508 182M54 1l330 165 146-73M115 222 541 9M34 197 140 144 268 208M272-8l148 74 113-56" stroke="url(#line)" opacity=".6"/>
+    <path d="M336 72 476 142 336 212 196 142Z" stroke="#91e5c3" stroke-dasharray="3 5"/>
+    <use href="#node" x="196" y="26"/><use href="#node" x="140" y="144"/>
+    <use href="#node" x="476" y="142"/><use href="#node" x="420" y="66"/>
+  </g>
+  <g transform="translate(336 64)">
+    <use href="#plate" y="77" opacity=".62"/>
+    <use href="#plate" y="59"/>
+    <use href="#plate" y="42"/>
+    <g stroke-width="1.25" stroke-linejoin="round" stroke="#91e5c3">
+      <path d="M-78 0 0 39 78 0V29L0 68-78 29Z" fill="#0e8792" fill-opacity=".66"/>
+      <path d="M-78 0 0 39v29L-78 29Z" fill="url(#side)"/>
+      <path d="M0-39 78 0 0 39-78 0Z" fill="url(#glass)" stroke="#d4ffec"/>
+      <path d="M-49-14 29 24.5v15l9-1 9-8V15.5L-31-23Z" fill="#eafffa" fill-opacity=".58" stroke="none"/>
+      <path d="M-65 18l19 9m-19-3 11 5.5" stroke="white" stroke-width="2"/>
+      <path d="M0 39v68" stroke="url(#light)"/>
+    </g>
+  </g>
+</svg>

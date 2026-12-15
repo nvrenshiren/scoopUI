@@ -28,4 +28,4 @@
 
 ## 4. 国际化与文档范围
 
-配置名称、说明、状态和错误提示提供中英文。本文只验证支持范围和读写行为,不规定分类布局或控件排列;键名与 IPC 契约见 `docs/architecture/api/scoop-gui.md` 和 `src/scoopConfig.ts`。
+配置名称、说明、状态和错误提示提供中英文。本文只验证支持范围和读写行为,不规定分类布局或控件排列;键名与 IPC 契约见 `docs/architecture/api/scoop-gui.md` 和 `frontend/src/lib/scoopConfig.ts`。

@@ -17,8 +17,8 @@
 ## 测试清单
 
 - [ ] `npm run build`(tsc 类型检查 + vite 构建)通过
-- [ ] `cargo test`(位于 `src-tauri/`)全部通过
-- [ ] 涉及 UI 改动的部分已在 `npm run tauri dev` 或 `npm run dev` 中手动验证
+- [ ] `cargo test`(位于 `crates/desktop/`)全部通过
+- [ ] 涉及 UI 改动的部分已在 `npm run desktop:dev` 或 `npm run dev` 中手动验证
 - [ ] 涉及状态机 / 业务流程改动的部分已同步更新 `docs/prd/flows/scoop-gui.md`
 - [ ] 新增 UI 文案已提供中英文双语
 
