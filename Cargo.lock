@@ -2769,7 +2769,7 @@ dependencies = [
 
 [[package]]
 name = "scoop-gui"
-version = "0.1.17"
+version = "0.1.18"
 dependencies = [
  "regex",
  "serde",
