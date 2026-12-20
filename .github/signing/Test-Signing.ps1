@@ -30,8 +30,12 @@ try {
     [IO.File]::WriteAllText("$file.sig",[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($edited)))
     Assert-Rejected { Assert-Detached $file '0.0.1' } 'modified trusted comment'
     [IO.File]::WriteAllText("$file.sig",$original)
+    $valid = [IO.File]::ReadAllBytes($file)
     [IO.File]::AppendAllText($file,'changed')
     Assert-Rejected { Assert-Detached $file '0.0.0' } 'modified file'
+    # End with a positive control. Actions propagates the last native exit code.
+    [IO.File]::WriteAllBytes($file,$valid)
+    Assert-Detached $file '0.0.0'
     Write-Host 'Key pair and rejection checks passed'
 } finally {
     $keys.Clear()
