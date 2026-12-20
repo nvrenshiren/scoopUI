@@ -25,6 +25,10 @@ Maintained independently by **Dawi** under the [MIT license](LICENSE). The repos
 
 [Download the Windows installer or portable ZIP](https://github.com/nvrenshiren/scoopUI/releases/latest) · [Installation](#installation) · [Contribute](CONTRIBUTING.md)
 
+![The ScoopDock dashboard showing installed versions and available updates](docs/screenshots/scoopdock.png)
+
+*Development preview with sample data. Released builds may use an earlier name or layout.*
+
 ## Features
 
 - **Package workspace** — browse packages from added buckets, search instantly, see installed status, and install individual packages

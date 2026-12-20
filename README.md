@@ -25,6 +25,10 @@ ScoopDock 将已装版本和可用版本并排列出。选中要升级的软件�
 
 [下载 Windows 安装包或便携版](https://github.com/nvrenshiren/scoopUI/releases/latest) · [安装说明](#安装) · [参与贡献](CONTRIBUTING.md)
 
+![ScoopDock 工作台，查看可用更新和已安装软件版本](docs/screenshots/scoopdock.png)
+
+*开发版界面，使用演示数据。已发布版本的名称与界面可能有所不同。*
+
 ## 功能特性
 
 - **软件包管理** — 浏览已添加桶中的软件包并即时搜索;目录同时标记已安装状态,支持单包安装
