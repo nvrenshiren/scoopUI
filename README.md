@@ -50,7 +50,7 @@ ScoopDock 将已装版本和可用版本并排列出。选中要升级的软件�
 
 目前尚未启用 SignPath Windows 代码签名。详见 [Code signing policy](docs/code-signing.md) 和[隐私说明](docs/code-signing.md#privacy-policy)。
 
-代码变更推送到 `master` 后,发布工作流会递增补丁版本并创建带版本号的 GitHub Release;纯 Markdown 与 `docs/` 改动不会触发发布。
+Windows 签名渠道就绪后，推送代码到 `master` 会递增补丁版本。全部签名检查通过后才会发布。纯 Markdown 和 `docs/` 改动不会触发发布。
 
 **系统要求**:Windows 10 / 11(需要 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/),Win 11 与近年 Win 10 已内置);安装模式为当前用户,无需管理员权限。
 

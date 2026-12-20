@@ -50,7 +50,7 @@ Download the latest NSIS installer (`*-setup.exe`) or portable ZIP from [Release
 
 SignPath signing for Windows releases is not yet enabled. See the [Code signing policy](docs/code-signing.md) and [Privacy policy](docs/code-signing.md#privacy-policy).
 
-When code changes are pushed to `master`, the release workflow increments the patch version and creates a versioned GitHub Release. Markdown-only and `docs/` changes do not trigger a release.
+Once Windows signing is enabled, code pushes to `master` increment the patch version. Publication requires all signature checks to pass. Markdown-only and `docs/` changes do not trigger a release.
 
 **Requirements**: Windows 10 / 11 (needs the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), preinstalled on Windows 11 and recent Windows 10 builds); installs per-user, no administrator rights required.
 

@@ -1,5 +1,7 @@
 # 项目记忆
 
+Windows 发布前核对[签名策略和验签入口](../code-signing.md#github-自动签名与验收)。证书未获批时保持发布关闭，密钥自检通过不代表 Windows 签名通过。
+
 [桌面目录、开发命令与编译配置](../development/desktop.md)
 
 [Windows 代码签名策略与隐私说明](../code-signing.md)记录 SignPath 状态和签名范围。Windows Authenticode 与 Tauri 分离签名分别验收。

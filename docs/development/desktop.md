@@ -36,7 +36,7 @@
 
 ## 本地发行签名
 
-ScoopDock 使用独立的 [Tauri 公钥](../ScoopDock.pub)。本地 v0.1.17 的程序、NSIS 安装包和便携 ZIP 均有同名的 `.sig` 分离签名。签名绑定最终文件和版本，不会改变 Windows Authenticode 发布者信息。普通构建和 GitHub 工作流目前不会自动生成这些签名。
+ScoopDock 使用独立的 [Tauri 公钥](../ScoopDock.pub)。本地 v0.1.17 的程序、NSIS 安装包和便携 ZIP 均有同名的 `.sig` 分离签名。签名绑定最终文件和版本，不会改变 Windows Authenticode 发布者信息。普通构建不生成分离签名。GitHub 发布工作流的启用条件和校验步骤见[自动签名与验收](../code-signing.md#github-自动签名与验收)。
 
 签名时使用支持 `--app-version` 的 Tauri CLI（本次使用 2.13.1），在所有打包和重命名完成后，使用对应私钥执行 `tauri signer sign --app-version <版本号> <文件>`。私钥和密码只由签名环境提供。不要将私钥或密码写入仓库或分发包。
 

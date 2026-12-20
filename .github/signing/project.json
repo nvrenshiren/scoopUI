@@ -1,0 +1,11 @@
+{
+  "repo": "nvrenshiren/scoopUI",
+  "name": "ScoopDock",
+  "app": "ScoopDock.exe",
+  "bin": "ScoopDock-v{0}-x64.exe",
+  "setup": "ScoopDock_{0}_x64-setup.exe",
+  "pub": "docs/ScoopDock.pub",
+  "branch": "master",
+  "preview": false,
+  "zip": "ScoopDock-v{0}-x64-portable.zip"
+}
