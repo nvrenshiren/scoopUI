@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="crates/desktop/icons/128x128.png" alt="scoopUI" width="96" />
+<img src="crates/desktop/icons/128x128.png" alt="ScoopDock" width="96" />
 
-# scoopUI
+# ScoopDock (scoopUI)
 
-**A graphical desktop client for the [Scoop](https://scoop.sh) command-line package manager on Windows**
+**Find, install and update [Scoop](https://scoop.sh) packages on Windows**
 
 [![CI](https://github.com/nvrenshiren/scoopUI/actions/workflows/ci.yml/badge.svg)](https://github.com/nvrenshiren/scoopUI/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/nvrenshiren/scoopUI?label=release)](https://github.com/nvrenshiren/scoopUI/releases)
@@ -19,7 +19,11 @@ English | [简体中文](README.md) · [Desktop layout and build commands](docs/
 
 ---
 
-scoopUI turns package browsing, search, installation, updates, source management, and supported Scoop configuration into desktop workflows. If Scoop is missing on first launch, the app guides the user through a parameterized run of the official install script. Built with **Rust (Tauri 2) + React 19 + shadcn/ui + Tailwind CSS v4**.
+ScoopDock shows installed and available versions side by side. Select the packages you want to update and follow each task in the queue. If Scoop is missing, the app guides you through the official installation script.
+
+Maintained independently by **Dawi** under the [MIT license](LICENSE). The repository and existing downloads retain the `scoopUI` name.
+
+[Download the Windows installer or portable ZIP](https://github.com/nvrenshiren/scoopUI/releases/latest) · [Installation](#installation) · [Contribute](CONTRIBUTING.md)
 
 ## Features
 

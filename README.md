@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="crates/desktop/icons/128x128.png" alt="scoopUI" width="96" />
+<img src="crates/desktop/icons/128x128.png" alt="ScoopDock" width="96" />
 
-# scoopUI
+# ScoopDock (scoopUI)
 
-**Windows 上 [Scoop](https://scoop.sh) 命令行包管理器的图形化桌面客户端**
+**在 Windows 上搜索、安装和批量更新 [Scoop](https://scoop.sh) 软件包**
 
 [![CI](https://github.com/nvrenshiren/scoopUI/actions/workflows/ci.yml/badge.svg)](https://github.com/nvrenshiren/scoopUI/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/nvrenshiren/scoopUI?label=release)](https://github.com/nvrenshiren/scoopUI/releases)
@@ -19,7 +19,11 @@
 
 ---
 
-把 Scoop 的软件包浏览、搜索、安装、卸载、更新、软件源管理和受支持的 Scoop 配置管理转为桌面操作。首次启动时若本机未安装 Scoop,可在应用内完成官方安装脚本的参数化协助安装。使用 **Rust(Tauri 2)+ React 19 + shadcn/ui + Tailwind CSS v4** 开发。
+ScoopDock 将已装版本和可用版本并排列出。选中要升级的软件包，就能一次更新并查看每项任务的进度。还没安装 Scoop 时，应用会引导你使用官方安装脚本。
+
+由 **Dawi** 个人维护，采用 [MIT 许可](LICENSE)。仓库和已有安装包沿用 `scoopUI` 名称。
+
+[下载 Windows 安装包或便携版](https://github.com/nvrenshiren/scoopUI/releases/latest) · [安装说明](#安装) · [参与贡献](CONTRIBUTING.md)
 
 ## 功能特性
 
@@ -31,7 +35,7 @@
 - **Scoop 配置** — 管理当前支持的 Scoop 配置项,标量值即时写入,复杂 `private_hosts` 只读呈现
 - **首启协助安装 Scoop** — 检测 `scoop` 可用性;未安装时呈现官方 `install.ps1` 全部参数(ScoopDir / ScoopGlobalDir / ScoopCacheDir / Proxy / NoProxy / ProxyCredential / ProxyUseDefaultCredentials / RunAsAdmin)的可填写表单,一次确认后执行,支持 UAC 提权路径,配置本机持久化供重装复用
 - **中英双语** — 首启二选一,设置页随时切换、立即生效并持久化
-- **三主题** — 暗色 / 亮色 / 跟随系统,暗色为默认;组件与语义色沿用逐科 (whzhuke) 设计系统
+- **三主题** — 暗色 / 亮色 / 跟随系统,暗色为默认;组件与语义色沿用逐科 / whzhuke 设计系统
 - **单实例** — 重复启动自动唤起并聚焦已有窗口
 
 ## 安装
