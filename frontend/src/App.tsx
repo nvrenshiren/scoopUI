@@ -7,7 +7,7 @@ import { selectOutdatedNames, useApp, useLang } from "@/stores/store";
 import type { ViewId } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { CohesionWordmark } from "@/components/CohesionWordmark";
+import { AppIcon } from "@/components/AppIcon";
 import { DetailDialog } from "@/components/DetailDialog";
 import { JobsPanel } from "@/components/JobsPanel";
 import { LanguagePick } from "@/pages/LanguagePick";
@@ -79,9 +79,9 @@ function Shell() {
     <div className="app-shell flex h-full min-w-0 text-foreground">
       <aside className="flex w-[208px] shrink-0 flex-col overflow-y-auto border-r bg-background">
         <div className="flex items-center gap-3 px-5 pt-7 pb-5">
-          <CohesionWordmark className="w-11" />
+          <AppIcon className="size-11" />
           <div>
-            <div className="font-heading text-xl font-bold leading-6 tracking-tight">scoopUI</div>
+            <div className="font-heading text-lg font-bold leading-6 tracking-tight">{t("app.name")}</div>
             <div className="mt-1 text-[11px] text-muted-foreground">逐科 / whzhuke</div>
           </div>
         </div>
@@ -147,7 +147,7 @@ function Shell() {
               {t("app.localManager")}
             </div>
             <div className="mt-2 truncate font-mono text-xs text-muted-foreground" title={scoopVersion}>Scoop {scoopVersion}</div>
-            <div className="mt-1 font-mono text-xs text-muted-foreground">scoopUI v{packageJson.version}</div>
+            <div className="mt-1 font-mono text-xs text-muted-foreground">{t("app.name")} v{packageJson.version}</div>
           </div>
         </div>
       </aside>

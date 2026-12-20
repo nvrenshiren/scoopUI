@@ -2,6 +2,8 @@
 
 [桌面目录、开发命令与编译配置](../development/desktop.md)
 
+[Windows 代码签名策略与隐私说明](../code-signing.md)记录 SignPath 状态和签名范围。Windows Authenticode 与 Tauri 分离签名分别验收。
+
 ## Scoop 代理与 Git
 
 - Scoop 的 `proxy` 配置用于 Scoop 自身的 HTTP 下载，也会传给 Scoop 内部执行的 Git 网络操作；它不会自动成为全局代理，也不会自动作用于单独启动的 Git 命令。
@@ -10,6 +12,7 @@
 
 ## UI 需求与设计系统
 
+- 产品名为 ScoopDock，采用[软件包托盘图标](../design/systems/web.md#桌面界面)，保留“逐科 / whzhuke”署名。沿用原有应用标识和设置目录，以兼容已有用户配置。
 - UI 重组以当前功能需求为依据，不把既有页面树、导航位置或区域排列当成设计约束。当前范围包括软件包目录浏览与已装维护、桶管理、Scoop 配置、语言与主题设置，以及统一的长时任务反馈。
-- scoopUI 的主题与组件沿用 `D:\Work\dawi\design` 的逐科 shadcn 语义 Token 和现有 Radix/shadcn 源码；颜色、浅深模式和交互状态以正式主题文件为准，不在页面另设品牌色。
+- ScoopDock 的主题与组件沿用 `D:\Work\dawi\design` 的逐科 shadcn 语义 Token 和现有 Radix/shadcn 源码；颜色、浅深模式和交互状态以正式主题文件为准，不在页面另设品牌色。
 - 桌面窗口使用项目 UI 实现最小化、最大化/还原和关闭控件；普通界面内容不可鼠标选中或通过 Ctrl+A / Cmd+A 全选，输入框与可编辑文本保留正常选择能力。

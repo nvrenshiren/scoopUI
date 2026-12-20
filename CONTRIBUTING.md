@@ -4,7 +4,7 @@
 
 > This guide is in Chinese to match the project's existing docs. English issues and PRs are welcome — feel free to write them in English.
 
-感谢你对 scoopUI 感兴趣!在提交 Issue 或 PR 前,请花几分钟阅读本指南。
+感谢你对 ScoopDock 感兴趣!在提交 Issue 或 PR 前,请花几分钟阅读本指南。
 
 ## 开发环境搭建
 
@@ -76,7 +76,7 @@ Mutex 中毒策略与同步磁盘/进程操作边界见 [ARCHITECTURE.md §3](AR
 请使用 Issue 模板([Bug 报告](.github/ISSUE_TEMPLATE/bug_report.yml) / [功能建议](.github/ISSUE_TEMPLATE/feature_request.yml)),尽量提供:
 
 - 复现步骤、期望行为与实际行为
-- scoopUI 版本、Windows 版本
+- ScoopDock 版本、Windows 版本
 - 涉及具体软件包/桶时请附上包名或桶名
 
 ## 代码风格

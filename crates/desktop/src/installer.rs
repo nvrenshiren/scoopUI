@@ -85,9 +85,9 @@ $ProgressPreference = 'SilentlyContinue'
 $log = {log}
 $marker = {marker}
 try {{
-    '[scoop-gui] [1/2] Downloading Scoop installer (https://get.scoop.sh)...' | Add-Content -Path $log
+    '[ScoopDock] [1/2] Downloading Scoop installer (https://get.scoop.sh)...' | Add-Content -Path $log
     Invoke-RestMethod -Uri 'https://get.scoop.sh' -OutFile {installer}
-    '[scoop-gui] [2/2] Running Scoop installer (elevated)...' | Add-Content -Path $log
+    '[ScoopDock] [2/2] Running Scoop installer (elevated)...' | Add-Content -Path $log
     {cred}& {installer} {args} *>> $log
     Set-Content -Path $marker -Value '0'
 }} catch {{
@@ -108,20 +108,20 @@ try {{
 $log = {log}
 $marker = {marker}
 Remove-Item $log, $marker -ErrorAction SilentlyContinue
-Write-Output '[scoop-gui] Requesting administrator elevation (UAC prompt)...'
+Write-Output '[ScoopDock] Requesting administrator elevation (UAC prompt)...'
 try {{
     Start-Process powershell -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList @('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',{inner})
 }} catch {{
-    Write-Output '[scoop-gui] Elevation was refused or failed.'
+    Write-Output '[ScoopDock] Elevation was refused or failed.'
     Write-Output ($_ | Out-String)
     exit 1
 }}
 if (Test-Path $log) {{ Get-Content $log | Write-Output }}
 if ((Test-Path $marker) -and ((Get-Content $marker) -eq '0')) {{
-    Write-Output '[scoop-gui] Installer finished successfully.'
+    Write-Output '[ScoopDock] Installer finished successfully.'
     exit 0
 }} else {{
-    Write-Output '[scoop-gui] Installer reported failure.'
+    Write-Output '[ScoopDock] Installer reported failure.'
     exit 1
 }}
 "#,
@@ -134,9 +134,9 @@ if ((Test-Path $marker) -and ((Get-Content $marker) -eq '0')) {{
         let runner_script = format!(
             r#"$ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-Write-Output '[scoop-gui] [1/2] Downloading Scoop installer (https://get.scoop.sh)...'
+Write-Output '[ScoopDock] [1/2] Downloading Scoop installer (https://get.scoop.sh)...'
 Invoke-RestMethod -Uri 'https://get.scoop.sh' -OutFile {installer}
-Write-Output '[scoop-gui] [2/2] Running Scoop installer...'
+Write-Output '[ScoopDock] [2/2] Running Scoop installer...'
 {cred}& {installer} {args}
 if (-not $?) {{ exit 1 }}
 exit 0

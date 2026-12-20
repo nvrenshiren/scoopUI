@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
-import { CohesionWordmark } from "@/components/CohesionWordmark";
+import { AppIcon } from "@/components/AppIcon";
 
 interface FormState {
   scoopDir: string;
@@ -197,11 +197,11 @@ export function BootView() {
       <div className="app-shell relative flex h-full items-center justify-center px-6">
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative flex min-w-[320px] flex-col items-center rounded-xl border border-border/80 bg-card px-10 py-9 text-center shadow-xl">
-          <CohesionWordmark className="mb-5 w-16" />
-          <div className="mb-4 flex size-12 items-center justify-center rounded-xl border border-primary/15 bg-accent text-accent-foreground">
-            <LoaderCircle className="size-5 animate-spin" />
-          </div>
-          <h1 className="mb-0 font-heading text-lg font-semibold">{t("boot.detecting")}</h1>
+          <AppIcon className="mb-4 size-16" />
+          <h1 className="flex items-center gap-2 font-heading text-lg font-semibold">
+            <LoaderCircle className="size-5 animate-spin text-primary" />
+            {t("boot.detecting")}
+          </h1>
           <div className="mt-2 max-w-[360px] text-xs leading-5 text-muted-foreground">{t("boot.detectHint")}</div>
         </div>
       </div>
@@ -223,7 +223,7 @@ export function BootView() {
             </div>
             <div>
               <div className="mb-3 flex items-center gap-2.5 text-xs text-muted-foreground">
-                <CohesionWordmark className="w-10" />逐科 / whzhuke
+                <AppIcon className="size-6" />{t("app.name")}
               </div>
               <h2 className="mb-0 text-2xl font-semibold tracking-[-0.025em]">
                 {installing ? t("setup.installing") : t("setup.notFoundTitle")}

@@ -2,7 +2,8 @@
 import { ChevronRight } from "lucide-react";
 
 import { chooseLanguage } from "@/stores/store";
-import { CohesionWordmark } from "@/components/CohesionWordmark";
+import { AppIcon } from "@/components/AppIcon";
+import { t } from "@/lib/i18n";
 
 function Option({
   main,
@@ -30,8 +31,8 @@ export function LanguagePick() {
     <div className="app-shell relative flex h-full items-center justify-center overflow-auto px-6 py-8">
       <div className="w-full max-w-[720px] overflow-hidden rounded-xl border bg-card shadow-xl">
         <div className="package-finder welcome-banner">
-          <CohesionWordmark className="mb-3 w-14" />
-          <h1 className="mb-1 text-3xl font-bold tracking-tight">scoopUI</h1>
+          <AppIcon className="mb-3 size-14" />
+          <h1 className="mb-1 text-3xl font-bold tracking-tight">{t("app.name")}</h1>
           <div className="text-sm text-[var(--cover-secondary)]">逐科 / whzhuke</div>
         </div>
         <div className="p-8">

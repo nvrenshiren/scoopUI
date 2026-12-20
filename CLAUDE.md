@@ -1,4 +1,4 @@
-# scoopUI 项目说明
+# ScoopDock 项目说明
 
 Windows 桌面应用:Scoop 包管理器的图形化客户端。前端使用 React 19、TypeScript、Vite、shadcn/ui 与 Tailwind CSS v4;Tauri 2 / Rust 负责本机命令与设置持久化。
 

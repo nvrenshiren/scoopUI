@@ -4,6 +4,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { isTauri } from "@tauri-apps/api/core";
 
 import { t } from "@/lib/i18n";
+import { AppIcon } from "@/components/AppIcon";
 import { Button } from "@/components/ui/button";
 
 export function WindowTitleBar() {
@@ -51,9 +52,9 @@ export function WindowTitleBar() {
       <div
         className="flex min-w-0 flex-1 cursor-default items-center gap-2 px-4 text-xs font-medium text-muted-foreground"
         data-tauri-drag-region
-        onDoubleClick={() => void toggleMaximize()}
       >
-        <span className="font-heading tracking-[-0.01em] text-foreground" data-tauri-drag-region>scoopUI</span>
+        <AppIcon className="size-5" />
+        <span className="font-heading tracking-[-0.01em] text-foreground" data-tauri-drag-region>{t("app.name")}</span>
       </div>
       <div className="flex shrink-0 items-stretch">
         <Button

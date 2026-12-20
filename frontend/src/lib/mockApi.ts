@@ -82,14 +82,14 @@ function mockRunJob(kind: JobKind, target: string) {
     job.state = "running";
     change();
     if (scoopSetup) {
-      push("[scoop-gui] [1/2] Downloading Scoop installer (https://get.scoop.sh)...");
+      push("[ScoopDock] [1/2] Downloading Scoop installer (https://get.scoop.sh)...");
     } else {
       push(`$ scoop ${kind} ${target}`);
       push("Downloading ...");
     }
   }, 400);
   setTimeout(
-    () => push(scoopSetup ? "[scoop-gui] [2/2] Running Scoop installer..." : "Extracting ... done."),
+    () => push(scoopSetup ? "[ScoopDock] [2/2] Running Scoop installer..." : "Extracting ... done."),
     1200,
   );
   if (scoopSetup) {

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+  <linearGradient id="bg" x2="0.25" y2="1"><stop stop-color="#153D42"/><stop offset="1" stop-color="#071724"/></linearGradient>
+  <linearGradient id="top" x2="0.6" y2="1"><stop stop-color="#CBFFE6"/><stop offset="1" stop-color="#71F5BE"/></linearGradient>
+  <linearGradient id="left" x2="0.2" y2="1"><stop stop-color="#5AEFB1"/><stop offset="1" stop-color="#16C88A"/></linearGradient>
+  <linearGradient id="right" x2="0.75" y2="1"><stop stop-color="#24CBB7"/><stop offset="1" stop-color="#00919B"/></linearGradient>
+  <linearGradient id="tray" x2="0.6" y2="1"><stop stop-color="#B6FFE4"/><stop offset="1" stop-color="#35DAC6"/></linearGradient>
+  <rect x="3" y="3" width="122" height="122" rx="30" fill="url(#bg)" stroke="#356062" stroke-width="1.5"/>
+  <path fill="url(#top)" d="M34 34 60 20Q64 18 68 20L94 34 64 50Z"/>
+  <path fill="url(#left)" d="M31 39 61 55V87L34 72Q31 70 31 67Z"/>
+  <path fill="url(#right)" d="M97 39 67 55V87L94 72Q97 70 97 67Z"/>
+  <path fill="url(#tray)" d="M17 69Q17 66 20 68L27 72V77Q27 80 30 82L60 98Q64 100 68 98L98 82Q101 80 101 77V72L108 68Q111 66 111 69V80Q111 86 105 89L71 108Q64 112 57 108L23 89Q17 86 17 80Z"/>
+</svg>

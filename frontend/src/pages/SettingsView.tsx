@@ -7,6 +7,7 @@ import { switchLanguage, switchTheme, useApp, useLang } from "@/stores/store";
 import type { Theme } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/PageHeader";
+import { CohesionWordmark } from "@/components/CohesionWordmark";
 import packageJson from "../../package.json";
 
 const THEMES: Theme[] = ["dark", "light", "system"];
@@ -156,10 +157,13 @@ export function SettingsView() {
         <Section icon={<Info className="size-[18px]" />} title={t("settings.about")} className="col-span-2">
           <dl className="mt-3 grid grid-cols-[minmax(100px,160px)_1fr] gap-x-4 gap-y-1.5 font-mono text-xs">
             <dt className="text-muted-foreground">{t("settings.appVersion")}</dt>
-            <dd className="m-0">{`scoopUI ${packageJson.version}`}</dd>
+            <dd className="m-0">{t("app.name")} v{packageJson.version}</dd>
             <dt className="text-muted-foreground">{t("settings.scoopVersion")}</dt>
             <dd className="m-0">{scoopVersion || "—"}</dd>
           </dl>
+          <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
+            <CohesionWordmark className="w-9" />逐科 / whzhuke
+          </div>
         </Section>
         </div>
       </div>

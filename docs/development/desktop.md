@@ -1,4 +1,4 @@
-# scoopUI 桌面开发
+# ScoopDock 桌面开发
 
 所有命令均在仓库根目录执行。首次使用先运行 `npm run frontend:install`，日常修改后用 `npm run desktop:check` 验证前端和 Rust 的衔接。
 
@@ -29,10 +29,36 @@
 | `preview` | 在 `127.0.0.1:6190` 预览已构建的资源 |
 | `desktop:check` | 构建前端并检查桌面 crate，跳过链接 |
 | `desktop:dev` | 启动本地开发版桌面程序 |
-| `desktop:debug` | 生成 `debug/scoop-gui.exe`，不启动程序 |
-| `desktop:build:exe` | 生成 `release/scoop-gui.exe`，跳过安装包与分发步骤 |
+| `desktop:debug` | 生成 `debug/ScoopDock.exe`，不启动程序 |
+| `desktop:build:exe` | 生成 `release/ScoopDock.exe`，跳过安装包与分发步骤 |
 | `desktop:build` | 生成 Windows NSIS 安装包 |
 | `desktop:paths` | 从 Cargo 元数据读取上述 `debug/` 和 `release/` 的父目录 |
+
+## 本地发行签名
+
+ScoopDock 使用独立的 [Tauri 公钥](../ScoopDock.pub)。本地 v0.1.17 的程序、NSIS 安装包和便携 ZIP 均有同名的 `.sig` 分离签名。签名绑定最终文件和版本，不会改变 Windows Authenticode 发布者信息。普通构建和 GitHub 工作流目前不会自动生成这些签名。
+
+签名时使用支持 `--app-version` 的 Tauri CLI（本次使用 2.13.1），在所有打包和重命名完成后，使用对应私钥执行 `tauri signer sign --app-version <版本号> <文件>`。私钥和密码只由签名环境提供。不要将私钥或密码写入仓库或分发包。
+
+验签时从可信来源取得公钥。下例在仓库根目录运行，需要安装 Minisign。将文件路径和预期版本替换为待核对的发行产物。
+
+```powershell
+$file = 'ScoopDock-v0.1.17-x64-setup.exe'
+$version = '0.1.17'
+$pub = New-TemporaryFile
+$sig = New-TemporaryFile
+try {
+    [IO.File]::WriteAllBytes($pub.FullName, [Convert]::FromBase64String((Get-Content -Raw -LiteralPath 'docs/ScoopDock.pub')))
+    [IO.File]::WriteAllBytes($sig.FullName, [Convert]::FromBase64String((Get-Content -Raw -LiteralPath "$file.sig")))
+    $trusted = minisign -V -Q -m $file -p $pub.FullName -x $sig.FullName
+    if ($LASTEXITCODE -ne 0 -or "version:$version" -cnotin ($trusted -split '\t')) {
+        throw '签名或版本校验失败'
+    }
+    $trusted
+} finally {
+    Remove-Item -LiteralPath $pub.FullName, $sig.FullName
+}
+```
 
 ## 调试与空间
 

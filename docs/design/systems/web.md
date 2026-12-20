@@ -1,8 +1,8 @@
-# scoopUI 设计系统接入
+# ScoopDock 设计系统接入
 
 ## 设计来源与品牌
 
-scoopUI 沿用 `D:\Work\dawi\design` 中的逐科设计系统。逐科的英文标识为小写 `whzhuke`；用户可见的品牌称呼使用“逐科 / whzhuke”。`COHESION` 只保留在既有文件名、API、CSS 类名、脚本名和环境变量等内部技术标识中，不作为品牌名。
+ScoopDock 沿用 `D:\Work\dawi\design` 中的逐科设计系统。逐科的英文标识为小写 `whzhuke`；用户可见的品牌称呼使用“逐科 / whzhuke”。`COHESION` 只保留在既有文件名、API、CSS 类名、脚本名和环境变量等内部技术标识中，不作为品牌名。
 
 查阅共享系统时，以该目录当前版本的 `README.md`、`DESIGN.md` 和 `theme/` 正式配置为准；涉及品牌适用范围或平台差异时，再查阅 `PRODUCT.md` 与 `platforms.md`。不要把此文的接入说明当作共享设计系统的副本。
 
@@ -18,7 +18,9 @@ scoopUI 沿用 `D:\Work\dawi\design` 中的逐科设计系统。逐科的英文�
 
 侧栏集中显示本机状态与版本。工作台以 `brand.cover` 和本地软件包插图承载目录搜索，按回车时把关键词传到软件目录。已安装列表的“只看更新”与搜索共同筛选，改筛选时清空选择，批量动作以确认清单为准。配置搜索仅匹配分类、名称与键名，不匹配值。桌面普通文本不参与全选，日志和技术值可单独复制。
 
-设置中的浅色、深色和跟随系统示意图引用同一份 shadcn 变量。桌面原色、反白 W 分别取自设计系统原图，按 2:1 显示完整图形，名称由界面文字呈现。
+设置中的浅色、深色和跟随系统示意图引用同一份 shadcn 变量。ScoopDock 使用绿色软件包和托盘作为产品图标，源文件为 `frontend/public/branding/scoopdock.svg`。标题栏、侧栏和启动流程使用同一图标。侧栏保留“逐科 / whzhuke”署名，设置的关于区域使用逐科原色或反白 W 标志。
+
+更新图标后，在仓库根目录运行 `npm run tauri -- icon frontend/public/branding/scoopdock.svg --output crates/desktop/icons`，并将同一图标导出为 `crates/desktop/app-icon.png`。
 
 ## Token 同步
 

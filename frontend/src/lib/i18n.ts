@@ -6,7 +6,7 @@ import type { Language } from "./types";
 type Dict = Record<string, { zh: string; en: string }>;
 
 const dict: Dict = {
-  "app.name": { zh: "scoopUI", en: "scoopUI" },
+  "app.name": { zh: "ScoopDock", en: "ScoopDock" },
   "app.subtitle": { zh: "Windows 软件包管理", en: "Windows package manager" },
   "app.localManager": { zh: "本机环境已连接", en: "Scoop connected" },
   "window.minimize": { zh: "最小化", en: "Minimize" },
@@ -90,8 +90,8 @@ const dict: Dict = {
   },
   "setup.notFoundTitle": { zh: "未检测到 Scoop", en: "Scoop Not Detected" },
   "setup.notFoundDesc": {
-    zh: "确认配置后，scoopUI 将联网运行官方安装脚本。",
-    en: "Scoop is not installed on this machine. Review the configuration below and let scoopUI run the official installer for you. An internet connection is required.",
+    zh: "确认配置后，ScoopDock 将联网运行官方安装脚本。",
+    en: "Scoop is not installed on this machine. Review the configuration below and let ScoopDock run the official installer for you. An internet connection is required.",
   },
   "setup.formTitle": { zh: "安装配置", en: "Installation Options" },
   "setup.formDesc": {
@@ -342,7 +342,7 @@ const dict: Dict = {
     zh: "重新安装 Scoop 时将自动填入这些选项",
     en: "Options confirmed during assisted install; pre-filled on reinstall",
   },
-  "settings.notConfigured": { zh: "本机没有通过 scoopUI 保存的安装配置。", en: "Scoop has not been installed through this app" },
+  "settings.notConfigured": { zh: "本机没有通过 ScoopDock 保存的安装配置。", en: "Scoop has not been installed through this app" },
 
   // ---------------- Scoop 配置 P11(F20)
   "config.title": { zh: "Scoop 配置", en: "Scoop Configuration" },
